@@ -33,6 +33,23 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(len(search(tr,['café'])),2)
         self.assertEqual(len(search(tr,['C++','café'],all_terms=True)),1)
         self.assertEqual(search(tr,['missing']),[])
+    def test_search_matches_equivalent_unicode_without_changing_cue_text(self):
+        text = '<i>CAFE\u0301</i> と ガラス'
+        tr = Track((Cue(0, 1000, text),), 'srt')
+        hits = search(tr, ['café', 'カ\u3099ラス'], all_terms=True)
+        self.assertEqual([hit['text'] for hit in hits], [text])
+    def test_search_keeps_accents_significant_at_word_boundaries(self):
+        tr = Track((Cue(0, 1000, 'cafe\u0301'),), 'srt')
+        self.assertEqual(search(tr, ['cafe']), [])
+    def test_search_orders_greek_marks_before_casefold(self):
+        # U+0345 folds to iota, which would prevent the grave accent reordering.
+        tr = Track((Cue(0, 1000, 'α\u0345\u0300'),), 'srt')
+        self.assertEqual(len(search(tr, ['\u1fb2'])), 1)
+    def test_suggest_counts_equivalent_keywords_once(self):
+        tr = Track((Cue(0, 60000, 'Café cafe\u0301'),), 'srt')
+        candidate, = suggest(tr, ['café', 'cafe\u0301'])
+        self.assertEqual(candidate.terms, ('café',))
+        self.assertEqual(candidate.score, 15)
     def test_clip_intersection_and_rebase(self):
         tr=Track((Cue(1000,6000,'first'),Cue(6000,8000,'second'),Cue(8000,9000,'outside')),'srt')
         out=clip(tr,3000,8000)

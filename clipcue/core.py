@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 import html
+import unicodedata
 
 class SubtitleError(ValueError):
     """A subtitle or range is invalid."""
@@ -136,15 +137,23 @@ def read_track(path: Path | str) -> Track:
         raise SubtitleError("subtitle must be UTF-8; convert encoding first") from e
 
 
+def _search_key(text: str) -> str:
+    """Compare equivalent Unicode spellings without rewriting the original cue."""
+    # Order combining marks before case folding can turn one into a letter.
+    decomposed = unicodedata.normalize('NFD', plain(text))
+    return unicodedata.normalize('NFC', decomposed.casefold())
+
+
 def terms(values: list[str] | tuple[str, ...]) -> tuple[str, ...]:
-    result = tuple(dict.fromkeys(plain(v).casefold() for v in values if plain(v)))
+    keys = (_search_key(v) for v in values)
+    result = tuple(dict.fromkeys(key for key in keys if key))
     if not result:
         raise SubtitleError("provide at least one non-empty keyword or phrase")
     return result
 
 
 def matching(text: str, words: tuple[str,...]) -> tuple[str,...]:
-    source = plain(text).casefold()
+    source = _search_key(text)
     return tuple(w for w in words if re.search(r'(?<!\w)'+re.escape(w)+r'(?!\w)',source))
 
 
