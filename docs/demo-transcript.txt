@@ -1,0 +1,24 @@
+Actual CLI output (temporary export path shortened for readability)
+
+$ python -m clipcue inspect examples/workshop.srt
+SRT | 22 cues | duration 00:03:16,500 | 0 overlaps
+
+$ python -m clipcue search examples/workshop.srt -k hook
+4 matching cues
+00:00:18,000 → 00:00:25,500 | A good hook makes the topic immediately clear without exaggerating.
+00:00:54,000 → 00:01:01,500 | The hook should introduce a question that the next part answers.
+00:01:39,000 → 00:01:46,500 | A good hook and a clear conclusion work together.
+00:03:00,000 → 00:03:07,500 | Remember that a good hook is not a guarantee of engagement.
+
+$ python -m clipcue suggest examples/workshop.srt -k hook --max 90 --limit 2
+2 non-overlapping candidate ranges (review source before cutting)
+1. 00:00:18,000 → 00:01:46,500 | 88.5s | score 17 | hook
+   A good hook makes the topic immediately clear without exaggerating. Start with the strongest visual from your own footage. Keep a simple transcript and mark eac
+2. 00:01:48,000 → 00:03:16,500 | 88.5s | score 13 | hook
+   Next, we will discuss audio and visual continuity. Audio levels should be consistent and comfortable. Remove irrelevant pauses only when meaning is preserved. C
+
+$ python -m clipcue export examples/workshop.srt --start 00:00:00,000 --end 00:01:15,000 -o clip.srt
+Exported 9 cue(s) to clip.srt
+
+$ python -m clipcue inspect clip.srt
+SRT | 9 cues | duration 00:01:15,000 | 0 overlaps
