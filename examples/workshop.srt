@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:07,500
+Welcome to our fictional workshop on planning short videos.
+
+2
+00:00:09,000 --> 00:00:16,500
+First, think about the audience and the one idea they should remember.
+
+3
+00:00:18,000 --> 00:00:25,500
+A good hook makes the topic immediately clear without exaggerating.
+
+4
+00:00:27,000 --> 00:00:34,500
+Start with the strongest visual from your own footage.
+
+5
+00:00:36,000 --> 00:00:43,500
+Keep a simple transcript and mark each shift in topic.
+
+6
+00:00:45,000 --> 00:00:52,500
+Review the context before you cut the first sentence.
+
+7
+00:00:54,000 --> 00:01:01,500
+The hook should introduce a question that the next part answers.
+
+8
+00:01:03,000 --> 00:01:10,500
+Use a useful example instead of a misleading promise.
+
+9
+00:01:12,000 --> 00:01:19,500
+Clear captions help viewers understand small screens.
+
+10
+00:01:21,000 --> 00:01:28,500
+Keep the caption timing aligned with the spoken words.
+
+11
+00:01:30,000 --> 00:01:37,500
+Choose the complete thought before planning your clip.
+
+12
+00:01:39,000 --> 00:01:46,500
+A good hook and a clear conclusion work together.
+
+13
+00:01:48,000 --> 00:01:55,500
+Next, we will discuss audio and visual continuity.
+
+14
+00:01:57,000 --> 00:02:04,500
+Audio levels should be consistent and comfortable.
+
+15
+00:02:06,000 --> 00:02:13,500
+Remove irrelevant pauses only when meaning is preserved.
+
+16
+00:02:15,000 --> 00:02:22,500
+Check the source permissions and credit the creator.
+
+17
+00:02:24,000 --> 00:02:31,500
+Make sure the audience can distinguish fact from opinion.
+
+18
+00:02:33,000 --> 00:02:40,500
+Use chapters to label the main points in the transcript.
+
+19
+00:02:42,000 --> 00:02:49,500
+Review your export once in a video editor.
+
+20
+00:02:51,000 --> 00:02:58,500
+Finally, archive a clean copy of the original subtitle file.
+
+21
+00:03:00,000 --> 00:03:07,500
+Remember that a good hook is not a guarantee of engagement.
+
+22
+00:03:09,000 --> 00:03:16,500
+This fictional transcript was written as a software demo.
